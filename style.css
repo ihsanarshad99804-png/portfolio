@@ -1896,7 +1896,8 @@ footer {
 
 .about-portrait {
     height: auto;
-    aspect-ratio: 1122 / 1460;
+    height: auto;
+    aspect-ratio: 1672 / 941;
     margin-bottom: 25px;
     overflow: hidden;
     border: 1px solid var(--border);
@@ -1908,13 +1909,13 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: center;
+    object-position: center center;
     display: block;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.25s ease;
 }
 
 .about-side:hover .about-portrait img {
-    transform: scale(1.045);
+    opacity: 0.96;
 }
 
 .about-side-label {
@@ -2235,9 +2236,9 @@ nav.scrolled {
 }
 
 .hero h1 {
-    font-size: clamp(52px, 6.5vw, 86px);
+    font-size: clamp(44px, 5.2vw, 68px);
     line-height: 1.04;
-    letter-spacing: -5px;
+    letter-spacing: -3.5px;
 }
 
 .hero-text {
@@ -2286,8 +2287,8 @@ nav.scrolled {
 .hero-image-frame img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 24%;
+    object-fit: contain;
+    object-position: center;
     display: block;
 }
 
@@ -2819,11 +2820,12 @@ footer {
 }
 
 .about-portrait {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1672 / 941;
 }
 
 .about-portrait img {
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center center;
 }
 
 .project-card:hover,
