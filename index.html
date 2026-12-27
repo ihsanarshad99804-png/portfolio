@@ -3,36 +3,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ihsan Arshad — Full Stack Developer & Software Engineer</title>
-    <meta name="description" content="Ihsan Arshad — Full Stack Developer and Software Engineer. Building modern web and software experiences with creativity and purpose." />
+    <title>Ihsan Arshad | Full Stack Developer &amp; Video Editor</title>
+    <meta name="description" content="Ihsan Arshad — Full Stack Developer and Video Editor at HesoDevix Studio, building responsive web applications and creating professional video content." />
+    <meta property="og:title" content="Ihsan Arshad | Full Stack Developer &amp; Video Editor" />
+    <meta property="og:description" content="Full Stack Developer and Video Editor at HesoDevix Studio." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
-<body class="intro-locked">
-
-    <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
-        <div class="welcome-content">
-            <div class="welcome-portrait">
-                <img src="ihsan-profile.png" alt="Ihsan Arshad" fetchpriority="high" />
-                <span class="welcome-ring" aria-hidden="true"></span>
-            </div>
-            <p class="welcome-eyebrow">Full Stack Developer <span>·</span> Software Engineer <span>·</span> Creative Designer</p>
-            <h1 id="welcomeTitle">Ihsan Arshad</h1>
-            <p class="welcome-intro">Welcome to my portfolio</p>
-            <button class="welcome-enter" id="enterPortfolio" type="button">
-                <span>Enter Portfolio</span><span aria-hidden="true">↗</span>
-            </button>
-            <p class="welcome-hint">Click to enter with voice welcome</p>
-        </div>
-    </section>
-    <audio id="welcomeVoice" src="welcome-voice.wav" preload="auto"></audio>
-
-    <!-- LOADER -->
-    <div class="loader" id="loader">
-        <div class="loader-logo">IA<span>.</span></div>
-    </div>
+<body>
 
     <!-- BACKGROUND -->
     <div class="background">
@@ -48,7 +28,7 @@
     <!-- ============================================================
     NAVBAR
     ============================================================ -->
-    <nav id="navbar" inert aria-hidden="true">
+    <nav id="navbar">
         <div class="nav-inner">
             <a href="#home" class="logo">IHSAN ARSHAD</a>
 
@@ -58,6 +38,7 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#workplace">Workplace</a></li>
                 <li><a href="#contact" class="nav-btn">Let's Talk</a></li>
             </ul>
 
@@ -68,7 +49,7 @@
     <!-- ============================================================
     MAIN
     ============================================================ -->
-    <main inert aria-hidden="true">
+    <main>
 
         <!-- HERO -->
         <section class="hero" id="home">
@@ -80,15 +61,16 @@
                             Available for creative projects
                         </div>
 
-                        <p class="hero-kicker reveal delay-1">Full Stack Developer <span>&amp;</span> Software Engineer</p>
+                        <p class="hero-kicker reveal delay-1">Full Stack Developer <span>&amp;</span> Video Editor</p>
+                        <p class="hero-text reveal delay-1">Currently working at HesoDevix Studio</p>
 
                         <h1 class="reveal delay-1" tabindex="-1">
-                            Hi, I'm <span class="gradient">Ihsan Arshad.</span><br />
-                            I Build Digital Experiences That Matter.
+                            <span class="hero-title-line">Hi, I'm <span class="gradient">Ihsan Arshad.</span><br /></span>
+                            <span class="hero-title-line">I Build Digital Experiences That Matter.</span>
                         </h1>
 
                         <p class="hero-text reveal delay-2">
-                            Web Development · Custom Software · Creative Design
+                            I build modern websites, custom software and web applications, and create engaging video content for businesses and brands.
                         </p>
 
                         <div class="hero-buttons reveal delay-3">
@@ -99,7 +81,7 @@
 
                     <div class="hero-visual reveal delay-2">
                         <div class="hero-image-frame">
-                            <img src="ihsan-hero.png" alt="Ihsan Arshad, Full Stack Developer and Software Engineer" fetchpriority="high" />
+                            <img src="ihsan-hero.png" alt="Ihsan Arshad, Full Stack Developer and Video Editor" fetchpriority="high" />
                         </div>
                         <div class="hero-image-glow"></div>
                         <div class="hero-note">
@@ -118,22 +100,22 @@
             <div class="container">
                 <div class="stats-grid">
                     <div class="stat reveal">
-                        <div class="stat-number">3<span>+</span></div>
+                        <div class="stat-number" data-count="3" data-suffix="+">0+</div>
                         <small>Years of Experience</small>
                     </div>
 
                     <div class="stat reveal delay-1">
-                        <div class="stat-number">3</div>
+                        <div class="stat-number" data-count="3" data-suffix="">0</div>
                         <small>Freelance Platforms</small>
                     </div>
 
                     <div class="stat reveal delay-2">
-                        <div class="stat-number">6<span>+</span></div>
+                        <div class="stat-number" data-count="6" data-suffix="+">0+</div>
                         <small>Creative Services</small>
                     </div>
 
                     <div class="stat reveal delay-3">
-                        <div class="stat-number">∞</div>
+                        <div class="stat-number">&infin;</div>
                         <small>Ideas &amp; Creativity</small>
                     </div>
                 </div>
@@ -152,8 +134,8 @@
                         <span class="about-side-label">A little about my work</span>
                         <div class="about-specialties">
                             <div><span>01</span><strong>Full Stack Development</strong></div>
-                            <div><span>02</span><strong>Web Design</strong></div>
-                            <div><span>03</span><strong>Graphic Design</strong></div>
+                            <div><span>02</span><strong>Responsive Web Development</strong></div>
+                            <div><span>03</span><strong>Video Editing</strong></div>
                             <div><span>04</span><strong>Freelance Projects</strong></div>
                         </div>
                         <a class="about-side-link" href="#projects">Explore selected work <span aria-hidden="true">↗</span></a>
@@ -170,26 +152,16 @@
                         </h2>
 
                         <p class="reveal">
-                            Hi, I'm Ihsan Arshad. I work across Full Stack Development, Web Development, Graphic Design, Digital Marketing, and Freelancing, combining technical problem-solving with creative design and marketing to build complete digital experiences.
+                            I'm Ihsan Arshad, a Full Stack Developer and Video Editor currently working at HesoDevix Studio. I build responsive websites, custom web applications, and software solutions using modern frontend and backend technologies, including React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, and MySQL.
                         </p>
 
                         <p class="reveal">
-                            I enjoy turning ideas into clean visuals, modern websites and meaningful digital experiences.
+                            Alongside development, I edit promotional videos, social media reels, and short-form content. My focus is on reliable functionality, clean interfaces, and engaging video content that meets project goals.
                         </p>
 
                         <p class="reveal">
-                            Alongside my studies, I work and build my creative and technical skills through real-world projects.
+                            I'm open to freelance projects and collaborations in full-stack development and video editing.
                         </p>
-
-                        <p class="reveal">
-                                I also connect with clients and peers through Fiverr and LinkedIn while continuously learning and improving my abilities.
-                        </p>
-
-                        <div class="about-highlight reveal">
-                            <strong>
-                                &ldquo;Design is not just what I do — it's how I think.&rdquo;
-                            </strong>
-                        </div>
 
                     </div>
                 </div>
@@ -212,11 +184,12 @@
                     Browse all my skills or choose a category to explore specific areas.
                 </p>
 
-                <div class="skills-marquee reveal" aria-label="Technology, design and digital marketing skills">
+                <div class="skills-marquee reveal" aria-label="Full stack development and video editing skills">
                     <div class="skills-marquee-track">
                         <div class="skills-marquee-group">
-                            <span class="skill-chip"><b>HTML</b>HTML5</span>
-                            <span class="skill-chip"><b>CSS</b>CSS3</span>
+                            <span class="skill-chip"><b>Full</b>Full Stack Development</span>
+                            <span class="skill-chip"><b>Video</b>Video Editing</span>
+                            <span class="skill-chip"><b>HTML</b>HTML &amp; CSS</span>
                             <span class="skill-chip"><b>JS</b>JavaScript</span>
                             <span class="skill-chip"><b>TS</b>TypeScript</span>
                             <span class="skill-chip"><b>Re</b>React</span>
@@ -232,16 +205,13 @@
                             <span class="skill-chip"><b>VS</b>VS Code</span>
                             <span class="skill-chip"><b>npm</b>npm &amp; Postman</span>
                             <span class="skill-chip"><b>Web</b>Hosting &amp; Deployment</span>
-                            <span class="skill-chip"><b>Ps</b>Photoshop</span>
-                            <span class="skill-chip"><b>Ai</b>Illustrator</span>
-                            <span class="skill-chip"><b>Canva</b>Canva</span>
-                            <span class="skill-chip"><b>Fg</b>Figma</span>
-                            <span class="skill-chip"><b>SEO</b>Digital Marketing</span>
-                            <span class="skill-chip"><b>SM</b>Social Media</span>
+                            <span class="skill-chip"><b>Media</b>Promotional Video Editing</span>
+                            <span class="skill-chip"><b>SM</b>Social Media Videos</span>
                         </div>
                         <div class="skills-marquee-group" aria-hidden="true">
-                            <span class="skill-chip"><b>HTML</b>HTML5</span>
-                            <span class="skill-chip"><b>CSS</b>CSS3</span>
+                            <span class="skill-chip"><b>Full</b>Full Stack Development</span>
+                            <span class="skill-chip"><b>Video</b>Video Editing</span>
+                            <span class="skill-chip"><b>HTML</b>HTML &amp; CSS</span>
                             <span class="skill-chip"><b>JS</b>JavaScript</span>
                             <span class="skill-chip"><b>TS</b>TypeScript</span>
                             <span class="skill-chip"><b>Re</b>React</span>
@@ -257,12 +227,8 @@
                             <span class="skill-chip"><b>VS</b>VS Code</span>
                             <span class="skill-chip"><b>npm</b>npm &amp; Postman</span>
                             <span class="skill-chip"><b>Web</b>Hosting &amp; Deployment</span>
-                            <span class="skill-chip"><b>Ps</b>Photoshop</span>
-                            <span class="skill-chip"><b>Ai</b>Illustrator</span>
-                            <span class="skill-chip"><b>Canva</b>Canva</span>
-                            <span class="skill-chip"><b>Fg</b>Figma</span>
-                            <span class="skill-chip"><b>SEO</b>Digital Marketing</span>
-                            <span class="skill-chip"><b>SM</b>Social Media</span>
+                            <span class="skill-chip"><b>Media</b>Promotional Video Editing</span>
+                            <span class="skill-chip"><b>SM</b>Social Media Videos</span>
                         </div>
                     </div>
                 </div>
@@ -276,7 +242,7 @@
                     <button class="skill-filter" type="button" data-skill-filter="tools" aria-pressed="false">Tools</button>
                     <button class="skill-filter" type="button" data-skill-filter="development" aria-pressed="false">Development</button>
                     <button class="skill-filter" type="button" data-skill-filter="hosting" aria-pressed="false">Hosting &amp; Deployment</button>
-                    <button class="skill-filter" type="button" data-skill-filter="design" aria-pressed="false">Design</button>
+                    <button class="skill-filter" type="button" data-skill-filter="editing" aria-pressed="false">Video Editing</button>
                 </div>
                 <p class="skill-filter-status" id="skillFilterStatus" aria-live="polite">Showing all 8 skill categories.</p>
 
@@ -285,8 +251,7 @@
                     <div class="skill reveal" data-skill-category="frontend">
                         <h3 class="skill-name">Frontend</h3>
                         <ul class="skill-list">
-                            <li>HTML5</li> 
-                            <li>CSS3</li>
+                            <li>HTML &amp; CSS</li>
                             <li>JavaScript</li>
                             <li>TypeScript</li>
                             <li>React.js</li>
@@ -358,13 +323,14 @@
                         </ul>
                     </div>
 
-                    <div class="skill reveal" data-skill-category="design">
-                        <h3 class="skill-name">Design Tools</h3>
+                    <div class="skill reveal" data-skill-category="editing">
+                        <h3 class="skill-name">Video Editing</h3>
                         <ul class="skill-list">
-                            <li>Adobe Photoshop</li>
-                            <li>Adobe Illustrator</li>
-                            <li>Canva</li>
-                            <li>Figma</li>
+                            <li>Promotional Video Editing</li>
+                            <li>Social Media Video Editing</li>
+                            <li>Short-form Video Content</li>
+                            <li>Video Trimming</li>
+                            <li>Transitions &amp; Audio Synchronization</li>
                         </ul>
                     </div>
 
@@ -372,194 +338,136 @@
             </div>
         </section>
 
-        <!-- GRAPHIC DESIGN SERVICES -->
+        <!-- SERVICES -->
         <section id="services">
             <div class="container">
-
                 <div class="section-label reveal">
-                    Design Services
+                    03 — Services
                 </div>
 
                 <h2 class="section-title reveal">
-                    Creative services for <span>your next idea.</span>
+                    Services for <span>your next project.</span>
                 </h2>
 
-                <div class="section-label reveal">
-                    Graphic Design Services
-                </div>
-
                 <div class="projects-grid services-grid">
-
                     <article class="project-card service-card reveal">
                         <div class="project-meta">
-                            <h3>Logo &amp; Brand Identity</h3>
-                            <p>Distinctive logos and cohesive visual identities for your brand.</p>
+                            <div class="service-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" role="img">
+                                    <path d="M4 5.5h16v13H4zM4 9h16M8 7.25h.01M11 7.25h.01M14 7.25h.01" />
+                                    <path d="m10 12.5-2 2 2 2M14 12.5l2 2-2 2" />
+                                </svg>
+                            </div>
+                            <h3>Full Stack Development</h3>
+                            <p>Custom websites, software, and applications built with modern frontend and backend technologies.</p>
                         </div>
                     </article>
 
                     <article class="project-card service-card reveal delay-1">
                         <div class="project-meta">
-                            <h3>Social Media Posts</h3>
-                            <p>On-brand post designs tailored to your social channels.</p>
+                            <div class="service-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" role="img">
+                                    <rect x="3.5" y="6" width="17" height="12" rx="2" />
+                                    <path d="m10 9.5 5 2.5-5 2.5z" />
+                                </svg>
+                            </div>
+                            <h3>Video Editing</h3>
+                            <p>Engaging video content for social media, promotions, brands, and digital campaigns.</p>
                         </div>
                     </article>
-
-                    <article class="project-card service-card reveal delay-2">
-                        <div class="project-meta">
-                            <h3>Social Media Banners</h3>
-                            <p>Polished profile and campaign banners for your channels.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>Posters &amp; Flyers</h3>
-                            <p>Clear, engaging layouts for promotions and events.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>Marketing Materials</h3>
-                            <p>Polished graphics that support your marketing campaigns.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>YouTube Thumbnails</h3>
-                            <p>Custom thumbnails designed to make video content stand out.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-2">
-                        <div class="project-meta">
-                            <h3>Business Graphics</h3>
-                            <p>Consistent visual assets for everyday business needs.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>UI/UX Design</h3>
-                            <p>Thoughtful interface layouts focused on clarity and usability.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>Custom Creative Design</h3>
-                            <p>Purpose-built visuals tailored to your project brief.</p>
-                        </div>
-                    </article>
-
                 </div>
 
+                <div class="service-directory">
+                    <div class="service-directory-group reveal">
+                        <div class="service-directory-heading">
+                            <span>01</span>
+                            <h3>Development Services</h3>
+                        </div>
+                        <div class="individual-service-grid">
+                            <span>Website Development</span>
+                            <span>Web Apps</span>
+                            <span>Software Development</span>
+                            <span>Mobile Apps</span>
+                            <span>E-commerce</span>
+                            <span>Frontend Development</span>
+                            <span>Backend Development</span>
+                            <span>Database Integration</span>
+                            <span>API Integration</span>
+                            <span>Admin Dashboards</span>
+                            <span>CRM &amp; ERP</span>
+                            <span>Responsive Websites</span>
+                        </div>
+                    </div>
+
+                    <div class="service-directory-group reveal delay-1">
+                        <div class="service-directory-heading">
+                            <span>02</span>
+                            <h3>Video Editing Services</h3>
+                        </div>
+                        <div class="individual-service-grid">
+                            <span>Instagram Reels</span>
+                            <span>Facebook Reels</span>
+                            <span>YouTube Shorts</span>
+                            <span>YouTube Videos</span>
+                            <span>Promotional Videos</span>
+                            <span>Social Media Videos</span>
+                            <span>Long-form Editing</span>
+                            <span>Captions &amp; Subtitles</span>
+                            <span>Trimming &amp; Sequencing</span>
+                            <span>Transitions &amp; Effects</span>
+                            <span>Audio Synchronization</span>
+                            <span>Motion Graphics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURRENT WORKPLACE -->
+        <section id="workplace" class="workplace-section">
+            <div class="container">
                 <div class="section-label reveal">
-                    Full Stack Development Services
+                    Current Workplace
                 </div>
 
-                <div class="projects-grid services-grid">
+                <div class="workplace-grid reveal">
+                    <div class="workplace-logo-card">
+                        <img src="3D.png" alt="HesoDevix Studio" loading="lazy" />
+                    </div>
 
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>Full Stack Web Development</h3>
-                            <p>Complete web solutions from interface to server.</p>
+                    <div class="workplace-content">
+                        <p class="workplace-company">HesoDevix Studio</p>
+                        <h2 class="section-title">Full Stack Developer <span>&amp; Video Editor</span></h2>
+                        <p class="workplace-location">Chakdara, Malakand District, Khyber Pakhtunkhwa, Pakistan</p>
+                        <p class="workplace-description">
+                            I currently work at HesoDevix Studio as a Full Stack Developer &amp; Video Editor. I contribute to website, web application, and software development, alongside video editing for promotional content and social media reels.
+                        </p>
+
+                        <div class="workplace-actions" aria-label="HesoDevix Studio contact links">
+                            <a class="btn btn-primary" href="https://www.hesodevixstudio.com" target="_blank" rel="noopener noreferrer">Visit Studio Website <span aria-hidden="true">↗</span></a>
+                            <a class="btn btn-secondary" href="mailto:contact@hesodevixstudio.com">Email the Studio</a>
+                            <a class="btn btn-secondary" href="https://wa.me/message/F3E34GMC2Z25F1" target="_blank" rel="noopener noreferrer">WhatsApp the Studio</a>
                         </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>Frontend Development</h3>
-                            <p>Responsive, polished interfaces for modern browsers.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-2">
-                        <div class="project-meta">
-                            <h3>Backend Development</h3>
-                            <p>Server-side features that power your web application.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>REST API Development &amp; Integration</h3>
-                            <p>Build and connect APIs to support your application.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>Database Development</h3>
-                            <p>Structured data solutions for your web projects.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-2">
-                        <div class="project-meta">
-                            <h3>Authentication &amp; User Management</h3>
-                            <p>Sign-in and user account features for your website.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>Website Hosting &amp; Deployment</h3>
-                            <p>Configure hosting and launch your website online.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>Website Maintenance &amp; Support</h3>
-                            <p>Ongoing updates and support to keep your site running.</p>
-                        </div>
-                    </article>
-
+                    </div>
                 </div>
 
-                <div class="section-label reveal">
-                    Website Design &amp; Redesign
-                </div>
-
-                <div class="projects-grid services-grid">
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>Website Design</h3>
-                            <p>Custom websites shaped around your goals.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>Website Redesign</h3>
-                            <p>Refresh existing websites with a clearer, modern look.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-2">
-                        <div class="project-meta">
-                            <h3>Responsive Website Design</h3>
-                            <p>Layouts that adapt smoothly to different screen sizes.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <h3>Landing Page Design</h3>
-                            <p>Focused pages for campaigns, products, and services.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <h3>Business Website Design</h3>
-                            <p>Professional websites for businesses and their services.</p>
-                        </div>
-                    </article>
-
+                <div class="studio-services reveal">
+                    <div class="studio-services-heading">
+                        <span>Studio Services</span>
+                        <small>Company capabilities — separate from my personal services</small>
+                    </div>
+                    <div class="service-tags studio-service-tags">
+                        <span>AI Automation &amp; AI Chatbots</span>
+                        <span>Custom Web App Development</span>
+                        <span>Mobile App Development</span>
+                        <span>E-commerce Development</span>
+                        <span>UI/UX &amp; Product Design</span>
+                        <span>Graphic Design &amp; Branding</span>
+                        <span>Video Editing &amp; Motion Graphics</span>
+                        <span>Cybersecurity &amp; Website Security</span>
+                        <span>Cloud, DevOps &amp; Deployment</span>
+                        <span>CRM, ERP &amp; Business Software</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -734,7 +642,7 @@
                             <div class="ci-content">
                                 <span class="ci-label">Profession</span>
                                 <span class="ci-value">
-                                    Full Stack Developer · Graphic Designer · Digital Marketer · Freelancer
+                                    Full Stack Developer &amp; Video Editor at HesoDevix Studio
                                 </span>
                             </div>
                         </div>
@@ -744,8 +652,19 @@
                                 <span class="ci-label">Email</span>
 
                                 <span class="ci-value">
-                                    <a href="mailto:ihsanarshad03195593425@gmail.com">
-                                        ihsanarshad03195593425@gmail.com
+                                    <a href="mailto:ihsanarshad99804@gmail.com">
+                                        ihsanarshad99804@gmail.com
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="ci-content">
+                                <span class="ci-label">WhatsApp</span>
+                                <span class="ci-value">
+                                    <a href="https://wa.me/923421912250" target="_blank" rel="noopener noreferrer">
+                                        03421912250
                                     </a>
                                 </span>
                             </div>
@@ -806,7 +725,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer inert aria-hidden="true">
+    <footer>
         <div class="container">
 
             <div class="footer-inner">
@@ -818,7 +737,7 @@
                 </p>
 
                 <p>
-                    Designed &amp; Built by Ihsan Arshad
+                    Full Stack Developer &amp; Video Editor at HesoDevix Studio
                 </p>
 
             </div>

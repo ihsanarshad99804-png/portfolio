@@ -1,5 +1,5 @@
 // =============================================================
-// PROJECT DATA — 7 PROJECTS
+// PROJECT DATA — 5 PROJECTS
 // =============================================================
 
 const projectsData = [
@@ -172,84 +172,7 @@ const projectsData = [
             'all projects pictures/5ss propertry hub.png',
             'all projects pictures/6ss propertry hub.png'
         ]
-    },
-
-    // =========================================================
-    // PROJECT 6 — ARVEN
-    // =========================================================
-
-    {
-        id: 'arven',
-
-        name: 'ARVEN — Fashion Branding',
-
-        shortDesc:
-            'Fashion branding and visual identity project with a refined creative direction.',
-
-        desc:
-            'A complete fashion branding concept focused on visual identity, campaign direction, brand presentation, and a refined premium aesthetic.',
-
-        url:
-            '',
-
-        tech: [
-            'Brand Identity',
-            'Fashion Branding',
-            'Campaign Design',
-            'Graphic Design'
-        ],
-
-        // CORRECTED IMAGE PATH
-        thumb:
-            'all projects pictures/ARVEN branding.png.png',
-
-        // CORRECTED GALLERY IMAGE PATH
-        screenshots: [
-            'all projects pictures/ARVEN branding.png.png'
-        ],
-
-        type:
-            'design'
-    },
-
-    // =========================================================
-    // PROJECT 7 — ROAST & FORM
-    // =========================================================
-
-    {
-        id: 'roast-form',
-
-        name: 'ROAST & FORM — Coffee Branding',
-
-        shortDesc:
-            'Specialty coffee branding with a distinctive and modern visual identity.',
-
-        desc:
-            'A specialty coffee branding project combining brand identity, packaging direction, print design, and a distinctive modern visual system.',
-
-        url:
-            '',
-
-        tech: [
-            'Brand Identity',
-            'Coffee Branding',
-            'Packaging Design',
-            'Print Design'
-        ],
-
-        // CORRECTED IMAGE PATH
-        thumb:
-            'all projects pictures/ROAST & FORM branding.png.png',
-
-        // CORRECTED GALLERY IMAGE PATH
-        screenshots: [
-            'all projects pictures/ROAST & FORM branding.png.png'
-        ],
-
-        type:
-            'design'
     }
-
 ];
 
 
@@ -279,16 +202,6 @@ projectsData.forEach(function(p, idx) {
 
     card.className =
         'project-card reveal';
-
-
-    // Add design class to ARVEN and ROAST & FORM
-    if (p.type === 'design') {
-
-        card.classList.add(
-            'design-project'
-        );
-
-    }
 
 
     // Existing animation delays
@@ -586,7 +499,7 @@ function renderGallery(proj) {
 
     }
 
-    // Graphic design projects hide Live Demo
+    // Projects without a live URL hide Live Demo
     else {
 
         liveLink.removeAttribute(
@@ -1138,6 +1051,154 @@ revealElements.forEach(
 
 
 // =============================================================
+// ANIMATED STAT COUNTERS
+// =============================================================
+
+var statNumbers =
+    document.querySelectorAll(
+        '.stat-number[data-count]'
+    );
+
+
+function animateCounter(
+    element
+) {
+
+    if (
+        element.dataset.animated === 'true'
+    ) {
+
+        return;
+
+    }
+
+
+    element.dataset.animated =
+        'true';
+
+
+    var target =
+        parseInt(
+            element.dataset.count,
+            10
+        );
+
+
+    var suffix =
+        element.dataset.suffix ||
+        '';
+
+
+    var duration =
+        1200;
+
+
+    var start =
+        performance.now();
+
+
+    function updateCounter(now) {
+
+        var elapsed =
+            now -
+            start;
+
+
+        var progress =
+            Math.min(
+                elapsed /
+                duration,
+                1
+            );
+
+
+        var eased =
+            1 -
+            Math.pow(
+                1 -
+                progress,
+                3
+            );
+
+
+        var value =
+            Math.round(
+                target *
+                eased
+            );
+
+
+        element.textContent =
+            value +
+            suffix;
+
+
+        if (
+            progress <
+            1
+        ) {
+
+            requestAnimationFrame(
+                updateCounter
+            );
+
+        }
+
+    }
+
+
+    requestAnimationFrame(
+        updateCounter
+    );
+
+}
+
+
+var counterObserver =
+    new IntersectionObserver(
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        animateCounter(
+                            entry.target
+                        );
+
+
+                        counterObserver.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold:
+                0.35
+        }
+    );
+
+
+statNumbers.forEach(
+    function(stat) {
+
+        counterObserver.observe(
+            stat
+        );
+
+    }
+);
+
+
+// =============================================================
 // CUSTOM CURSOR
 // =============================================================
 
@@ -1630,213 +1691,11 @@ window.addEventListener(
 
 
 // =============================================================
-// LOADER
-// =============================================================
-
-setTimeout(
-    function() {
-
-        var loader =
-            document.getElementById(
-                'loader'
-            );
-
-
-        if (loader) {
-
-            loader.classList.add(
-                'hide'
-            );
-
-        }
-
-    },
-    1000
-);
-
-
-// =============================================================
 // CONSOLE
 // =============================================================
 
 console.log(
-    '%c🚀 Portfolio Loaded — 7 Projects!',
+    '%c🚀 Portfolio Loaded — 5 Projects!',
     'color:#42e17b; font-size:14px;'
 );
 
-
-// =============================================================
-// WELCOME SCREEN
-// =============================================================
-
-var welcomeScreen =
-    document.getElementById(
-        'welcomeScreen'
-    );
-
-
-var enterPortfolioButton =
-    document.getElementById(
-        'enterPortfolio'
-    );
-
-
-var welcomeVoice =
-    document.getElementById(
-        'welcomeVoice'
-    );
-
-
-var welcomeHint =
-    document.querySelector(
-        '.welcome-hint'
-    );
-
-
-window.scrollTo(
-    0,
-    0
-);
-
-
-enterPortfolioButton.addEventListener(
-    'click',
-    function() {
-
-        welcomeVoice.currentTime =
-            0;
-
-
-        var voicePlayback =
-            welcomeVoice.play();
-
-
-        if (
-            voicePlayback &&
-            typeof voicePlayback.then === 'function'
-        ) {
-
-            voicePlayback.then(
-                function() {
-
-                    welcomeHint.classList.remove(
-                        'has-voice-error'
-                    );
-
-
-                    welcomeHint.classList.add(
-                        'is-speaking'
-                    );
-
-
-                    welcomeHint.textContent =
-                        'Welcome to my portfolio.';
-
-                }
-            ).catch(
-                function() {
-
-                    welcomeHint.classList.remove(
-                        'is-speaking'
-                    );
-
-
-                    welcomeHint.classList.add(
-                        'has-voice-error'
-                    );
-
-
-                    welcomeHint.textContent =
-                        'Voice welcome could not play. Please check your device audio.';
-
-                }
-            );
-
-        }
-
-
-        welcomeVoice.onended =
-            function() {
-
-                welcomeHint.classList.remove(
-                    'is-speaking'
-                );
-
-            };
-
-
-        welcomeVoice.onerror =
-            function() {
-
-                welcomeHint.classList.remove(
-                    'is-speaking'
-                );
-
-
-                welcomeHint.classList.add(
-                    'has-voice-error'
-                );
-
-
-                welcomeHint.textContent =
-                    'Voice welcome audio could not be loaded.';
-
-            };
-
-
-        window.scrollTo(
-            0,
-            0
-        );
-
-
-        document.body.classList.remove(
-            'intro-locked'
-        );
-
-
-        var portfolioSurface =
-            document.querySelectorAll(
-                '#navbar, main, footer'
-            );
-
-
-        portfolioSurface.forEach(
-            function(surface) {
-
-                surface.removeAttribute(
-                    'inert'
-                );
-
-
-                surface.removeAttribute(
-                    'aria-hidden'
-                );
-
-            }
-        );
-
-
-        welcomeScreen.classList.add(
-            'is-leaving'
-        );
-
-
-        document
-            .querySelector('.hero h1')
-            .focus({
-                preventScroll: true
-            });
-
-
-        window.setTimeout(
-            function() {
-
-                welcomeScreen.remove();
-
-            },
-            750
-        );
-
-    }
-);
