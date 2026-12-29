@@ -14,6 +14,11 @@
 </head>
 <body>
 
+    <div class="portfolio-loader" id="portfolioLoader" role="status" aria-label="Loading portfolio" aria-live="polite" hidden>
+        <span class="portfolio-loader-orbit" aria-hidden="true"><span></span></span>
+        <span class="portfolio-loader-brand" aria-hidden="true">IHSAN ARSHAD</span>
+    </div>
+
     <!-- BACKGROUND -->
     <div class="background">
         <div class="orb orb-one"></div>
@@ -65,12 +70,15 @@
                         <p class="hero-text reveal delay-1">Currently working at HesoDevix Studio</p>
 
                         <h1 class="reveal delay-1" tabindex="-1">
-                            <span class="hero-title-line">Hi, I'm <span class="gradient">Ihsan Arshad.</span><br /></span>
-                            <span class="hero-title-line">I Build Digital Experiences That Matter.</span>
+                            <span class="hero-title-line">Hi, I'm <span class="gradient">Ihsan Arshad.</span></span>
+                            <span class="hero-title-line hero-rotator" aria-live="off">
+                                <span class="hero-phrase is-active" aria-hidden="false">I Build Digital Experiences That Matter.</span>
+                                <span class="hero-phrase" aria-hidden="true">Full Stack Developer &amp; Video Editor</span>
+                            </span>
                         </h1>
 
                         <p class="hero-text reveal delay-2">
-                            I build modern websites, custom software and web applications, and create engaging video content for businesses and brands.
+                            I create polished websites, custom web applications, and engaging videos that help businesses build a stronger digital presence.
                         </p>
 
                         <div class="hero-buttons reveal delay-3">
@@ -105,17 +113,17 @@
                     </div>
 
                     <div class="stat reveal delay-1">
-                        <div class="stat-number" data-count="3" data-suffix="">0</div>
+                        <div class="stat-number" data-count="3">0</div>
                         <small>Freelance Platforms</small>
                     </div>
 
                     <div class="stat reveal delay-2">
-                        <div class="stat-number" data-count="6" data-suffix="+">0+</div>
-                        <small>Creative Services</small>
+                        <div class="stat-number" data-count="24">0</div>
+                        <small>Multiple Services</small>
                     </div>
 
                     <div class="stat reveal delay-3">
-                        <div class="stat-number">&infin;</div>
+                        <div class="stat-number stat-infinity">∞</div>
                         <small>Ideas &amp; Creativity</small>
                     </div>
                 </div>
@@ -342,40 +350,12 @@
         <section id="services">
             <div class="container">
                 <div class="section-label reveal">
-                    03 — Services
+                    03 — MY SERVICES
                 </div>
 
                 <h2 class="section-title reveal">
                     Services for <span>your next project.</span>
                 </h2>
-
-                <div class="projects-grid services-grid">
-                    <article class="project-card service-card reveal">
-                        <div class="project-meta">
-                            <div class="service-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" role="img">
-                                    <path d="M4 5.5h16v13H4zM4 9h16M8 7.25h.01M11 7.25h.01M14 7.25h.01" />
-                                    <path d="m10 12.5-2 2 2 2M14 12.5l2 2-2 2" />
-                                </svg>
-                            </div>
-                            <h3>Full Stack Development</h3>
-                            <p>Custom websites, software, and applications built with modern frontend and backend technologies.</p>
-                        </div>
-                    </article>
-
-                    <article class="project-card service-card reveal delay-1">
-                        <div class="project-meta">
-                            <div class="service-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" role="img">
-                                    <rect x="3.5" y="6" width="17" height="12" rx="2" />
-                                    <path d="m10 9.5 5 2.5-5 2.5z" />
-                                </svg>
-                            </div>
-                            <h3>Video Editing</h3>
-                            <p>Engaging video content for social media, promotions, brands, and digital campaigns.</p>
-                        </div>
-                    </article>
-                </div>
 
                 <div class="service-directory">
                     <div class="service-directory-group reveal">
@@ -384,18 +364,18 @@
                             <h3>Development Services</h3>
                         </div>
                         <div class="individual-service-grid">
-                            <span>Website Development</span>
-                            <span>Web Apps</span>
-                            <span>Software Development</span>
-                            <span>Mobile Apps</span>
-                            <span>E-commerce</span>
-                            <span>Frontend Development</span>
-                            <span>Backend Development</span>
-                            <span>Database Integration</span>
-                            <span>API Integration</span>
-                            <span>Admin Dashboards</span>
-                            <span>CRM &amp; ERP</span>
-                            <span>Responsive Websites</span>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18m-13 4h8m-8 3h5"/></svg></span><div><h4>Website Development</h4><p>Build polished websites that clearly present your business online.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M8 13l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"/></svg></span><div><h4>Web Apps</h4><p>Create interactive web tools for everyday business needs.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6m-6 4h6m-6 4h4"/></svg></span><div><h4>Software Development</h4><p>Develop tailored software to support your processes and goals.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg></span><div><h4>Mobile Apps</h4><p>Deliver useful mobile experiences designed for phones and tablets.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.9l2-8H6M9 19h.01M17 19h.01"/><path d="M9 10h7"/></svg></span><div><h4>E-commerce</h4><p>Set up a convenient online storefront for your products.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"/><path d="m10 13-2 2 2 2m4-4 2 2-2 2"/></svg></span><div><h4>Frontend Development</h4><p>Build clear, responsive interfaces for a smooth user experience.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4m-8 4v10"/></svg></span><div><h4>Backend Development</h4><p>Power your products with reliable server-side features.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5m-16 7v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><div><h4>Database Integration</h4><p>Connect your applications to organized, dependable data storage.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8 4 12l4 4m8-8 4 4-4 4m-3-10-2 12"/></svg></span><div><h4>API Integration</h4><p>Connect your product with the services and tools it depends on.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01m-3 6h4v4H7zm7 0h3m-3 3h3"/></svg></span><div><h4>Admin Dashboards</h4><p>Bring key metrics and controls together in one clear workspace.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><div><h4>CRM &amp; ERP</h4><p>Manage customer relationships and business operations in one place.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18m-13 4h8m-8 3h5"/><path d="m17 14 2 2-2 2"/></svg></span><div><h4>Responsive Websites</h4><p>Make every page work comfortably across screen sizes.</p></div></article>
                         </div>
                     </div>
 
@@ -405,20 +385,26 @@
                             <h3>Video Editing Services</h3>
                         </div>
                         <div class="individual-service-grid">
-                            <span>Instagram Reels</span>
-                            <span>Facebook Reels</span>
-                            <span>YouTube Shorts</span>
-                            <span>YouTube Videos</span>
-                            <span>Promotional Videos</span>
-                            <span>Social Media Videos</span>
-                            <span>Long-form Editing</span>
-                            <span>Captions &amp; Subtitles</span>
-                            <span>Trimming &amp; Sequencing</span>
-                            <span>Transitions &amp; Effects</span>
-                            <span>Audio Synchronization</span>
-                            <span>Motion Graphics</span>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><div><h4>Instagram Reels</h4><p>Edit vertical reels that hold attention in the Instagram feed.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/><path d="M7 3v2m10-2v2"/></svg></span><div><h4>Facebook Reels</h4><p>Shape short videos for clear, engaging Facebook viewing.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><div><h4>YouTube Shorts</h4><p>Craft concise vertical videos with a strong opening and flow.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><div><h4>YouTube Videos</h4><p>Polish longer videos with thoughtful pacing and clean edits.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/></svg></span><div><h4>Promotional Videos</h4><p>Present your brand, offer, or launch in a focused video.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Zm-5-6v2m14-2v2"/></svg></span><div><h4>Social Media Videos</h4><p>Create platform-ready videos that share your message clearly.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><h4>Long-form Editing</h4><p>Structure extended footage into a coherent, engaging story.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M7 9h10m-10 3h7m-7 3h9"/></svg></span><div><h4>Captions &amp; Subtitles</h4><p>Add readable captions to make videos easier to follow.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zm10 0h6v14h-6z"/><path d="M10 8h4m-4 8h4"/></svg></span><div><h4>Trimming &amp; Sequencing</h4><p>Remove excess footage and arrange clips into a smooth sequence.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h5v5H5zm9 9h5v5h-5zM10 7h3a3 3 0 0 1 3 3v4"/><path d="m13 12 3 3 3-3"/></svg></span><div><h4>Transitions &amp; Effects</h4><p>Add tasteful visual transitions that support the story.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6l-5 4H3Z"/><path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></span><div><h4>Audio Synchronization</h4><p>Align dialogue, music, and effects accurately with the picture.</p></div></article>
+                            <article class="service-list-card"><span class="service-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></span><div><h4>Color Correction</h4><p>Balance color and exposure for a consistent finished look.</p></div></article>
                         </div>
                     </div>
+                </div>
+                <div class="service-selection-action">
+                    <p id="serviceSelectionStatus" aria-live="polite">Choose a service to continue.</p>
+                    <button class="btn btn-primary" id="continueWithService" type="button" disabled>
+                        Continue with Selected Service <span aria-hidden="true">↗</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -453,20 +439,77 @@
 
                 <div class="studio-services reveal">
                     <div class="studio-services-heading">
-                        <span>Studio Services</span>
-                        <small>Company capabilities — separate from my personal services</small>
+                        <div>
+                            <span>Heso Devix Studio Services</span>
+                            <p>Creative technology and digital services built to help businesses grow.</p>
+                        </div>
+                        <a class="studio-whatsapp" href="https://wa.me/923420401494" target="_blank" rel="noopener noreferrer" aria-label="Contact Heso Devix Studio on WhatsApp at +923420401494">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.5-4.9a8.4 8.4 0 1 1 16-3.9Z"/><path d="M8.4 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.5 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1-.7 1.4-.5.5-1.2.7-1.9.6-1.2-.2-2.5-.8-3.9-2-1.2-1.1-2.1-2.4-2.4-3.4-.3-1 .1-1.8.4-2.2Z"/></svg>
+                            <span>WhatsApp <small>+923420401494</small></span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
                     </div>
-                    <div class="service-tags studio-service-tags">
-                        <span>AI Automation &amp; AI Chatbots</span>
-                        <span>Custom Web App Development</span>
-                        <span>Mobile App Development</span>
-                        <span>E-commerce Development</span>
-                        <span>UI/UX &amp; Product Design</span>
-                        <span>Graphic Design &amp; Branding</span>
-                        <span>Video Editing &amp; Motion Graphics</span>
-                        <span>Cybersecurity &amp; Website Security</span>
-                        <span>Cloud, DevOps &amp; Deployment</span>
-                        <span>CRM, ERP &amp; Business Software</span>
+                    <div class="studio-service-grid">
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m19 3 .6 1.8L21 5.5l-1.4.7L19 8l-.6-1.8-1.4-.7 1.4-.7L19 3Z"/></svg></span>
+                            <h3>AI Automation &amp; AI Chatbots</h3>
+                            <p>Automate routine work and create helpful AI assistants tailored to your business.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M8 13l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"/></svg></span>
+                            <h3>Custom Web App Development</h3>
+                            <p>Build secure, responsive web applications around your workflows and goals.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg></span>
+                            <h3>Mobile App Development</h3>
+                            <p>Deliver intuitive mobile experiences designed for everyday use on the go.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.9l2-8H6M9 19h.01M17 19h.01"/><path d="M9 9h8m-4-4v8"/></svg></span>
+                            <h3>E-commerce Development</h3>
+                            <p>Create streamlined online stores with useful shopping and checkout flows.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M7 12h4v5H7zm7 0h3m-3 3h3m-3 2h3"/></svg></span>
+                            <h3>UI/UX &amp; Product Design</h3>
+                            <p>Shape clear, accessible interfaces and product journeys around real user needs.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/><circle cx="12" cy="12" r="7"/></svg></span>
+                            <h3>Graphic Design &amp; Branding</h3>
+                            <p>Develop cohesive visual identities and branded graphics for your business.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/><path d="M7 3v2m10-2v2"/></svg></span>
+                            <h3>Video Editing &amp; Motion Graphics</h3>
+                            <p>Turn your footage into polished videos with purposeful motion and pacing.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                            <h3>Cybersecurity &amp; Website Security</h3>
+                            <p>Strengthen websites and applications with practical security improvements.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18H5a3 3 0 0 1-.5-6A7.5 7.5 0 0 1 19 10a4 4 0 0 1 0 8h-2"/><path d="m9 14 3-3 3 3m-3-3v9"/></svg></span>
+                            <h3>Cloud, DevOps &amp; Deployment</h3>
+                            <p>Set up reliable cloud workflows and get your products deployed smoothly.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span>
+                            <h3>CRM, ERP &amp; Business Software</h3>
+                            <p>Organize customer, operations, and business data with tailored software.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 12l3.2 3.2L20 7.5"/><path d="M14.5 7.5H20V13"/><path d="M4 20h16"/></svg></span>
+                            <h3>Social Media Growth Services</h3>
+                            <p>Strategies to improve social media reach, audience engagement, and online growth.</p>
+                        </article>
+                        <article class="studio-service-card">
+                            <span class="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2.5v3M16 2.5v3M3 9h18M7 13h3m4 0h3m-10 4h3m4 0h3"/></svg></span>
+                            <h3>Social Media Management</h3>
+                            <p>Professional management of social media accounts, content planning, publishing, and audience engagement.</p>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -614,110 +657,119 @@
         <!-- CONTACT -->
         <section id="contact">
             <div class="container">
-
-                <div class="section-label reveal">
-                    04 — Contact
-                </div>
-
-                <h2 class="section-title reveal">
-                    Let's talk about your <span>project.</span>
-                </h2>
+                <div class="section-label reveal">Contact</div>
+                <h2 class="section-title reveal">Have a project in mind?</h2>
 
                 <div class="contact-grid">
-
                     <div class="contact-info-wrap reveal">
-
                         <p class="lead">
-                            Have a project in mind? Let's connect and bring your ideas to life.
+                            Tell me what you’re working on. I’d love to hear about your project and explore how we can bring it to life.
                         </p>
 
-                        <div class="contact-info-card">
-                            <div class="ci-content">
-                                <span class="ci-label">Name</span>
-                                <span class="ci-value">Ihsan Arshad</span>
-                            </div>
+                        <a class="contact-link-card" href="mailto:ihsanarshad99804@gmail.com">
+                            <span class="contact-link-label">Email me</span>
+                            <span class="contact-link-value">ihsanarshad99804@gmail.com</span>
+                            <span class="contact-link-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <a class="contact-link-card contact-whatsapp-card" href="https://wa.me/923421912250" target="_blank" rel="noopener noreferrer" aria-label="Chat with Ihsan on WhatsApp at 0342 1912250">
+                            <span class="contact-link-label">WhatsApp</span>
+                            <span class="contact-link-value">0342 1912250</span>
+                            <span class="contact-link-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <div class="contact-socials" aria-label="Social profiles">
+                            <a href="https://www.fiverr.com/ihsan_arshad" target="_blank" rel="noopener noreferrer">Fiverr <span aria-hidden="true">↗</span></a>
+                            <a href="https://www.linkedin.com/in/ihsan-arshad-691034430" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                            <a href="https://www.behance.net/ihsanarshad" target="_blank" rel="noopener noreferrer">Behance <span aria-hidden="true">↗</span></a>
                         </div>
-
-                        <div class="contact-info-card">
-                            <div class="ci-content">
-                                <span class="ci-label">Profession</span>
-                                <span class="ci-value">
-                                    Full Stack Developer &amp; Video Editor at HesoDevix Studio
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="contact-info-card">
-                            <div class="ci-content">
-                                <span class="ci-label">Email</span>
-
-                                <span class="ci-value">
-                                    <a href="mailto:ihsanarshad99804@gmail.com">
-                                        ihsanarshad99804@gmail.com
-                                    </a>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="contact-info-card">
-                            <div class="ci-content">
-                                <span class="ci-label">WhatsApp</span>
-                                <span class="ci-value">
-                                    <a href="https://wa.me/923421912250" target="_blank" rel="noopener noreferrer">
-                                        03421912250
-                                    </a>
-                                </span>
-                            </div>
-                        </div>
-
                     </div>
 
-                    <form class="contact-form reveal delay-1" id="contactForm">
-
-                        <div class="form-row">
-
+                    <form class="contact-form reveal delay-1" id="contactForm" data-endpoint="/api/contact" novalidate>
+                        <div class="contact-fields-grid">
                             <div class="form-group">
-                                <input
-                                    type="text"
-                                    name="name"
-                                    placeholder="Your Name"
-                                    required
-                                />
+                                <label for="contactName">Name <span aria-hidden="true">*</span></label>
+                                <input id="contactName" type="text" name="name" autocomplete="name" required minlength="2" aria-describedby="contactNameError" />
+                                <span class="field-error" id="contactNameError"></span>
                             </div>
 
                             <div class="form-group">
-                                <input
-                                    type="email"
-                                    name="email"
-                                    placeholder="Your Email"
-                                    required
-                                />
+                                <label for="contactEmail">Email <span aria-hidden="true">*</span></label>
+                                <input id="contactEmail" type="email" name="email" autocomplete="email" required aria-describedby="contactEmailError" />
+                                <span class="field-error" id="contactEmailError"></span>
                             </div>
 
+                            <div class="form-group">
+                                <label for="contactProjectType">Project type <span aria-hidden="true">*</span></label>
+                                <select id="contactProjectType" name="projectType" required aria-describedby="contactProjectTypeError">
+                                    <option value="" selected disabled>Select a project type</option>
+                                    <optgroup label="Development Services">
+                                        <option value="Website Development">Website Development</option>
+                                        <option value="Web Apps Development">Web Apps Development</option>
+                                        <option value="Software Development">Software Development</option>
+                                        <option value="Mobile App Development">Mobile App Development</option>
+                                        <option value="E-commerce Development">E-commerce Development</option>
+                                        <option value="Frontend Development">Frontend Development</option>
+                                        <option value="Backend Development">Backend Development</option>
+                                        <option value="Database Integration">Database Integration</option>
+                                        <option value="API Integration">API Integration</option>
+                                        <option value="Admin Dashboard Development">Admin Dashboard Development</option>
+                                        <option value="CRM &amp; ERP Development">CRM &amp; ERP Development</option>
+                                        <option value="Responsive Website Development">Responsive Website Development</option>
+                                    </optgroup>
+                                    <optgroup label="Video Editing Services">
+                                        <option value="Instagram Reels">Instagram Reels</option>
+                                        <option value="Facebook Reels">Facebook Reels</option>
+                                        <option value="YouTube Shorts">YouTube Shorts</option>
+                                        <option value="YouTube Video Editing">YouTube Video Editing</option>
+                                        <option value="Promotional Videos">Promotional Videos</option>
+                                        <option value="Social Media Videos">Social Media Videos</option>
+                                        <option value="Long-form Video Editing">Long-form Video Editing</option>
+                                        <option value="Captions &amp; Subtitles">Captions &amp; Subtitles</option>
+                                        <option value="Trimming &amp; Sequencing">Trimming &amp; Sequencing</option>
+                                        <option value="Transitions &amp; Effects">Transitions &amp; Effects</option>
+                                        <option value="Audio Synchronization">Audio Synchronization</option>
+                                        <option value="Color Correction">Color Correction</option>
+                                    </optgroup>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="field-error" id="contactProjectTypeError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactBudget">Budget range <span class="optional-label">Optional</span></label>
+                                <select id="contactBudget" name="budgetRange">
+                                    <option value="" selected>Select a range</option>
+                                    <option value="Under $100">Under $100</option>
+                                    <option value="$100 &ndash; $300">$100 &ndash; $300</option>
+                                    <option value="$300 &ndash; $500">$300 &ndash; $500</option>
+                                    <option value="$500 &ndash; $1,000">$500 &ndash; $1,000</option>
+                                    <option value="$1,000 &ndash; $2,500">$1,000 &ndash; $2,500</option>
+                                    <option value="$2,500 &ndash; $5,000">$2,500 &ndash; $5,000</option>
+                                    <option value="$5,000+">$5,000+</option>
+                                    <option value="Not sure yet">Not sure yet</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group contact-details-group">
+                                <label for="contactDetails">Project details <span aria-hidden="true">*</span></label>
+                                <textarea id="contactDetails" name="projectDetails" required minlength="20" aria-describedby="contactDetailsHint contactDetailsError" placeholder="Share your goals, platforms, timeline, and any references."></textarea>
+                                <span class="field-hint" id="contactDetailsHint">At least 20 characters. Include your goals, platforms, timeline, or references.</span>
+                                <span class="field-error" id="contactDetailsError"></span>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <input
-                                type="text"
-                                name="subject"
-                                placeholder="Subject"
-                            />
-                        </div>
-
-                        <div class="form-group">
-                            <textarea
-                                name="message"
-                                placeholder="Tell me about your project..."
-                                required
-                            ></textarea>
+                        <div class="contact-honeypot" aria-hidden="true">
+                            <label for="contactWebsite">Leave this field empty</label>
+                            <input id="contactWebsite" type="text" name="website" tabindex="-1" autocomplete="off" />
                         </div>
 
                         <button type="submit" class="btn btn-primary">
-                            Send Message →
+                            <span class="submit-label">Send Message</span>
+                            <span aria-hidden="true">↗</span>
                         </button>
-
+                        <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite" aria-atomic="true"></p>
                     </form>
-
                 </div>
             </div>
         </section>
@@ -822,6 +874,10 @@
 
         </div>
     </div>
+
+    <a class="personal-whatsapp-fab" href="https://wa.me/923421912250" target="_blank" rel="noopener noreferrer" aria-label="Chat with Ihsan on WhatsApp at 03421912250" data-tooltip="Chat with me on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25a9.72 9.72 0 0 0-8.38 14.64L2.25 21.75l5.02-1.32A9.72 9.72 0 1 0 12 2.25Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.02 6.9c-.35 0-.74.06-1.08.4-.46.45-1.43 1.4-1.43 3.42 0 2.01 1.46 3.95 1.67 4.22.2.27 2.79 4.48 6.87 5.92 3.39 1.2 4.08.96 4.81.9.74-.07 2.37-.97 2.71-1.91.34-.95.34-1.76.24-1.93-.1-.17-.38-.27-.79-.48l-2.63-1.23c-.35-.16-.61-.24-.87.18-.26.4-1.01 1.26-1.23 1.52-.23.27-.45.3-.83.1-.38-.19-1.61-.59-3.07-1.88-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.45.57-.67.19-.22.25-.38.38-.64.13-.26.07-.49-.03-.69-.09-.19-.84-2.01-1.15-2.75-.3-.72-.61-.66-.84-.67h-.72Z" fill="currentColor" transform="translate(1.1 0) scale(.84)"/></svg>
+    </a>
 
     <script src="script.js"></script>
 

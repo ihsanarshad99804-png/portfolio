@@ -2,6 +2,114 @@
 // PROJECT DATA — 5 PROJECTS
 // =============================================================
 
+(function startPortfolioLoader() {
+    var loader = document.getElementById('portfolioLoader');
+    if (!loader) {
+        return;
+    }
+
+    loader.hidden = false;
+    var dismissed = false;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function dismissLoader() {
+        if (dismissed) {
+            return;
+        }
+
+        dismissed = true;
+        window.setTimeout(function() {
+            loader.classList.add('is-hidden');
+            loader.setAttribute('aria-hidden', 'true');
+            window.setTimeout(function() {
+                loader.hidden = true;
+            }, reduceMotion ? 20 : 620);
+        }, 0);
+    }
+
+    if (document.readyState === 'complete') {
+        dismissLoader();
+    } else {
+        window.addEventListener('load', dismissLoader, { once: true });
+        window.setTimeout(dismissLoader, 2400);
+    }
+})();
+
+(function rotateHeroPhrases() {
+    var phraseContainer = document.querySelector('#home .hero-rotator');
+    var phrases = phraseContainer
+        ? Array.from(phraseContainer.querySelectorAll('.hero-phrase'))
+        : [];
+
+    if (phrases.length < 2) {
+        return;
+    }
+
+    phrases.forEach(function(phrase) {
+        var phraseText = phrase.textContent.trim();
+        var accessibleText = document.createElement('span');
+        var visualText = document.createElement('span');
+        var letterIndex = 0;
+
+        accessibleText.className = 'hero-phrase-accessible';
+        accessibleText.textContent = phraseText;
+        visualText.className = 'hero-phrase-visual';
+        visualText.setAttribute('aria-hidden', 'true');
+
+        phraseText.split(/(\s+)/).forEach(function(part) {
+            if (/^\s+$/.test(part)) {
+                visualText.appendChild(document.createTextNode(part));
+                return;
+            }
+
+            var word = document.createElement('span');
+            word.className = 'hero-word';
+
+            Array.from(part).forEach(function(character) {
+                var letter = document.createElement('span');
+                letter.className = 'hero-letter';
+                letter.style.setProperty('--letter-index', letterIndex++);
+                letter.textContent = character;
+                word.appendChild(letter);
+            });
+
+            visualText.appendChild(word);
+        });
+
+        phrase.replaceChildren(accessibleText, visualText);
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    var activeIndex = 0;
+
+    window.setInterval(function() {
+        if (document.hidden) {
+            return;
+        }
+
+        var current = phrases[activeIndex];
+        var nextIndex = (activeIndex + 1) % phrases.length;
+        var next = phrases[nextIndex];
+
+        current.classList.remove('is-active');
+        current.classList.add('is-leaving');
+        current.setAttribute('aria-hidden', 'true');
+
+        next.classList.remove('is-leaving');
+        next.classList.add('is-active');
+        next.setAttribute('aria-hidden', 'false');
+
+        window.setTimeout(function() {
+            current.classList.remove('is-leaving');
+        }, 720);
+
+        activeIndex = nextIndex;
+    }, 5200);
+})();
+
 const projectsData = [
 
     {
@@ -1001,10 +1109,76 @@ navLinks
 // SCROLL REVEAL
 // =============================================================
 
+var portfolioFooter = document.querySelector('footer');
+if (portfolioFooter) {
+    portfolioFooter.classList.add('reveal');
+}
+
+var staggeredRevealItems =
+    document.querySelectorAll(
+        '#projectsGrid > .project-card, #certificates .certificate-grid > .certificate-card, #skillsGrid > .skill, #services .individual-service-grid > .service-list-card, #workplace .studio-service-card'
+    );
+
+staggeredRevealItems.forEach(function(element) {
+    element.classList.add('reveal');
+
+    var revealSiblings = Array.from(element.parentElement.children).filter(function(sibling) {
+        return sibling.matches('.project-card, .skill, .service-list-card, .studio-service-card');
+    });
+
+    var revealOrder = revealSiblings.indexOf(element);
+    element.style.setProperty(
+        '--reveal-delay',
+        Math.min(revealOrder, 8) * 35 + 'ms'
+    );
+});
+
+var aboutTextRevealItems =
+    document.querySelectorAll(
+        '#about .about-text > .reveal'
+    );
+
+aboutTextRevealItems.forEach(function(element, index) {
+    element.style.setProperty(
+        '--reveal-delay',
+        Math.min(index, 5) * 75 + 'ms'
+    );
+});
+
+var workplaceRevealItems =
+    document.querySelectorAll(
+        '#workplace .workplace-grid > .workplace-logo-card, #workplace .workplace-content > .workplace-company, #workplace .workplace-content > .section-title, #workplace .workplace-content > .workplace-location, #workplace .workplace-content > .workplace-description, #workplace .workplace-content > .workplace-actions'
+    );
+
+workplaceRevealItems.forEach(function(element, index) {
+    element.classList.add('reveal');
+    element.style.setProperty(
+        '--reveal-delay',
+        Math.min(index, 6) * 85 + 'ms'
+    );
+});
+
 var revealElements =
     document.querySelectorAll(
         '.reveal'
     );
+
+revealElements.forEach(function(element) {
+    if (element.style.getPropertyValue('--reveal-delay')) {
+        return;
+    }
+
+    var existingDelay = 0;
+    if (element.classList.contains('delay-1')) {
+        existingDelay = 100;
+    } else if (element.classList.contains('delay-2')) {
+        existingDelay = 200;
+    } else if (element.classList.contains('delay-3')) {
+        existingDelay = 300;
+    }
+
+    element.style.setProperty('--reveal-delay', existingDelay + 'ms');
+});
 
 
 var revealObserver =
@@ -1087,6 +1261,13 @@ function animateCounter(
     var suffix =
         element.dataset.suffix ||
         '';
+
+    if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+        element.textContent = target + suffix;
+        return;
+    }
 
 
     var duration =
@@ -1210,7 +1391,8 @@ var cursor =
 
 if (
     cursor &&
-    window.innerWidth > 650
+    window.innerWidth > 650 &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 ) {
 
     var mouseX = 0;
@@ -1276,7 +1458,7 @@ if (
 
     document
         .querySelectorAll(
-            'a, button, .service, .skill, .platform, .hobby, .edu-card, .about-card, .project-card'
+            'a, button, .service, .service-list-card, .studio-service-card, .skill, .platform, .hobby, .edu-card, .about-card, .project-card'
         )
         .forEach(
             function(el) {
@@ -1463,62 +1645,344 @@ sections.forEach(
 // CONTACT FORM
 // =============================================================
 
+// =============================================================
+// SERVICE CARD SELECTION AND CONTACT HANDOFF
+// =============================================================
+
+var serviceSelectionCards =
+    document.querySelectorAll(
+        '#services .service-list-card'
+    );
+
+var continueWithServiceButton =
+    document.getElementById(
+        'continueWithService'
+    );
+
+var serviceSelectionStatus =
+    document.getElementById(
+        'serviceSelectionStatus'
+    );
+
+var selectedServiceCard = null;
+
+function selectServiceCard(card) {
+    selectedServiceCard = card;
+
+    serviceSelectionCards.forEach(function(serviceCard) {
+        var isSelected = serviceCard === card;
+
+        serviceCard.classList.toggle('is-selected', isSelected);
+        serviceCard.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    var serviceName = card.querySelector('h4').textContent.trim();
+
+    serviceSelectionStatus.textContent =
+        'Selected: ' + serviceName;
+
+    continueWithServiceButton.disabled = false;
+}
+
+serviceSelectionCards.forEach(function(card) {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-pressed', 'false');
+
+    card.addEventListener('click', function() {
+        selectServiceCard(card);
+    });
+
+    card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectServiceCard(card);
+        }
+    });
+});
+
+continueWithServiceButton.addEventListener('click', function() {
+    if (!selectedServiceCard) {
+        return;
+    }
+
+    var serviceName =
+        selectedServiceCard.querySelector('h4').textContent.trim();
+
+    var serviceProjectTypes = {
+        'Website Development': 'Website Development',
+        'Web Apps': 'Web Apps Development',
+        'Software Development': 'Software Development',
+        'Mobile Apps': 'Mobile App Development',
+        'E-commerce': 'E-commerce Development',
+        'Frontend Development': 'Frontend Development',
+        'Backend Development': 'Backend Development',
+        'Database Integration': 'Database Integration',
+        'API Integration': 'API Integration',
+        'Admin Dashboards': 'Admin Dashboard Development',
+        'CRM & ERP': 'CRM & ERP Development',
+        'Responsive Websites': 'Responsive Website Development',
+        'Instagram Reels': 'Instagram Reels',
+        'Facebook Reels': 'Facebook Reels',
+        'YouTube Shorts': 'YouTube Shorts',
+        'YouTube Videos': 'YouTube Video Editing',
+        'Promotional Videos': 'Promotional Videos',
+        'Social Media Videos': 'Social Media Videos',
+        'Long-form Editing': 'Long-form Video Editing',
+        'Captions & Subtitles': 'Captions & Subtitles',
+        'Trimming & Sequencing': 'Trimming & Sequencing',
+        'Transitions & Effects': 'Transitions & Effects',
+        'Audio Synchronization': 'Audio Synchronization',
+        'Color Correction': 'Color Correction'
+    };
+
+    var projectType =
+        serviceProjectTypes[serviceName] || 'Other';
+
+    var projectTypeField =
+        document.getElementById('contactProjectType');
+
+    var projectDetailsField =
+        document.getElementById('contactDetails');
+
+    var matchingOption = Array.from(projectTypeField.options).find(function(option) {
+        return option.textContent.trim() === projectType;
+    });
+
+    if (matchingOption) {
+        projectTypeField.value = matchingOption.value;
+        projectTypeField.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    projectDetailsField.value =
+        'I am interested in ' + serviceName + '. I would like to discuss my project requirements.';
+
+    projectDetailsField.dispatchEvent(new Event('input', { bubbles: true }));
+
+    var contactSection =
+        document.getElementById('contact');
+
+    var contactPosition =
+        contactSection.getBoundingClientRect().top +
+        window.scrollY -
+        (navbar ? navbar.offsetHeight : 0);
+
+    window.scrollTo({
+        top: contactPosition,
+        behavior: 'smooth'
+    });
+});
+
 var contactForm =
     document.getElementById(
         'contactForm'
     );
 
+var contactFormStatus =
+    document.getElementById(
+        'contactFormStatus'
+    );
+
+var contactSubmitButton =
+    contactForm.querySelector(
+        'button[type="submit"]'
+    );
+
+var contactSubmitLabel =
+    contactSubmitButton.querySelector(
+        '.submit-label'
+    );
+
+var contactFields = [
+    {
+        input: document.getElementById('contactName'),
+        error: document.getElementById('contactNameError'),
+        message: 'Please enter at least 2 characters for your name.'
+    },
+    {
+        input: document.getElementById('contactEmail'),
+        error: document.getElementById('contactEmailError'),
+        message: 'Please enter a valid email address.'
+    },
+    {
+        input: document.getElementById('contactProjectType'),
+        error: document.getElementById('contactProjectTypeError'),
+        message: 'Please select a project type.'
+    },
+    {
+        input: document.getElementById('contactDetails'),
+        error: document.getElementById('contactDetailsError'),
+        message: 'Please add at least 20 characters about your project.'
+    }
+];
+
+var contactValidationStarted = false;
+
+function validateContactField(field) {
+    var value = field.input.value.trim();
+    var valid = true;
+
+    if (field.input.name === 'name') {
+        valid = value.length >= 2;
+    } else if (field.input.name === 'email') {
+        valid = value.length > 0 && field.input.checkValidity();
+    } else if (field.input.name === 'projectType') {
+        valid = value.length > 0;
+    } else if (field.input.name === 'projectDetails') {
+        valid = value.length >= 20;
+    }
+
+    field.input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    field.error.textContent = valid ? '' : field.message;
+
+    return valid;
+}
+
+function validateContactForm() {
+    var firstInvalidField = null;
+
+    contactFields.forEach(function(field) {
+        if (!validateContactField(field) && !firstInvalidField) {
+            firstInvalidField = field.input;
+        }
+    });
+
+    if (firstInvalidField) {
+        setContactStatus('Please correct the highlighted fields before sending.', 'error');
+        firstInvalidField.focus();
+        return false;
+    }
+
+    setContactStatus('', '');
+    return true;
+}
+
+function setContactStatus(message, state) {
+    contactFormStatus.textContent = message;
+    contactFormStatus.className = 'contact-form-status' + (state ? ' is-' + state : '');
+}
+
+var contactSubmissionInFlight = false;
+
+contactForm.addEventListener('input', function(e) {
+    if (!contactValidationStarted) {
+        return;
+    }
+
+    var field = contactFields.find(function(item) {
+        return item.input === e.target;
+    });
+
+    if (field) {
+        validateContactField(field);
+        if (contactFields.every(function(item) {
+            return item.input.getAttribute('aria-invalid') !== 'true';
+        })) {
+            setContactStatus('', '');
+        }
+    }
+});
+
+contactForm.addEventListener('change', function(e) {
+    if (!contactValidationStarted) {
+        return;
+    }
+
+    var field = contactFields.find(function(item) {
+        return item.input === e.target;
+    });
+
+    if (field) {
+        validateContactField(field);
+        if (contactFields.every(function(item) {
+            return item.input.getAttribute('aria-invalid') !== 'true';
+        })) {
+            setContactStatus('', '');
+        }
+    }
+});
 
 contactForm.addEventListener(
     'submit',
-    function(e) {
-
+    async function(e) {
         e.preventDefault();
 
+        if (contactSubmissionInFlight) {
+            return;
+        }
 
-        var btn =
-            contactForm.querySelector(
-                'button'
+        contactSubmissionInFlight = true;
+
+        contactValidationStarted = true;
+        if (!validateContactForm()) {
+            contactSubmissionInFlight = false;
+            return;
+        }
+
+        var formData =
+            new FormData(contactForm);
+
+        if (formData.get('website')) {
+            setContactStatus('Unable to send this message. Please try again or email me directly.', 'error');
+            contactSubmissionInFlight = false;
+            return;
+        }
+
+        var endpoint =
+            contactForm.getAttribute('data-endpoint');
+
+        if (!endpoint) {
+            setContactStatus(
+                'The message service is unavailable. Please try again later.',
+                'error'
             );
+            contactSubmissionInFlight = false;
+            return;
+        }
 
+        contactSubmitButton.disabled = true;
+        contactSubmitLabel.textContent = 'Sending...';
+        setContactStatus('Sending your message...', 'pending');
 
-        var original =
-            btn.innerHTML;
+        try {
+            var response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(Object.fromEntries(formData.entries()))
+            });
 
+            var result = await response.json().catch(function() {
+                return null;
+            });
 
-        btn.innerHTML =
-            '✓ Message Sent!';
+            if (!response.ok || !result || !result.ok) {
+                setContactStatus(
+                    (result && result.error) ||
+                        (!result
+                            ? 'The message service returned an unexpected response (HTTP ' + response.status + '). Please contact the site owner.'
+                            : 'Your message could not be sent. Please try again later.'),
+                    'error'
+                );
+                return;
+            }
 
-
-        btn.style.pointerEvents =
-            'none';
-
-
-        btn.style.opacity =
-            '0.8';
-
-
-        contactForm.reset();
-
-
-        setTimeout(
-            function() {
-
-                btn.innerHTML =
-                    original;
-
-
-                btn.style.pointerEvents =
-                    'auto';
-
-
-                btn.style.opacity =
-                    '1';
-
-            },
-            2800
-        );
-
+            setContactStatus('Thanks! Your message was sent successfully.', 'success');
+            contactForm.reset();
+            contactValidationStarted = false;
+            contactFields.forEach(function(field) {
+                field.input.removeAttribute('aria-invalid');
+                field.error.textContent = '';
+            });
+        } catch (error) {
+            setContactStatus('We could not reach the message service. Please try again later.', 'error');
+        } finally {
+            contactSubmissionInFlight = false;
+            contactSubmitButton.disabled = false;
+            contactSubmitLabel.textContent = 'Send Message';
+        }
     }
 );
 
@@ -1529,77 +1993,72 @@ contactForm.addEventListener(
 
 var tiltCards =
     document.querySelectorAll(
-        '.service, .platform, .hobby, .edu-card, .project-card, .contact-info-card'
+            '.service, .service-list-card, .studio-service-card, .platform, .hobby, .edu-card, .project-card, .contact-info-card'
     );
 
 
 if (
-    window.innerWidth > 900
+    window.innerWidth > 900 &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 ) {
 
     tiltCards.forEach(
         function(card) {
+            var tiltFrame = 0;
+            var latestPointerEvent = null;
 
             card.addEventListener(
-                'mousemove',
+                'pointermove',
                 function(e) {
+                    if (e.pointerType && e.pointerType !== 'mouse') {
+                        return;
+                    }
 
-                    var rect =
-                        card.getBoundingClientRect();
+                    latestPointerEvent = e;
+                    if (tiltFrame) {
+                        return;
+                    }
 
+                    tiltFrame = window.requestAnimationFrame(function() {
+                        tiltFrame = 0;
+                        if (!latestPointerEvent) {
+                            return;
+                        }
 
-                    var x =
-                        e.clientX -
-                        rect.left;
+                        var rect = card.getBoundingClientRect();
+                        if (!rect.width || !rect.height) {
+                            return;
+                        }
 
+                        var x = latestPointerEvent.clientX - rect.left;
+                        var y = latestPointerEvent.clientY - rect.top;
+                        var rx = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+                        var ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
 
-                    var y =
-                        e.clientY -
-                        rect.top;
-
-
-                    var cx =
-                        rect.width / 2;
-
-
-                    var cy =
-                        rect.height / 2;
-
-
-                    var rx =
-                        (
-                            (y - cy) /
-                            cy
-                        ) *
-                        -4;
-
-
-                    var ry =
-                        (
-                            (x - cx) /
-                            cx
-                        ) *
-                        4;
-
-
-                    card.style.transform =
-                        'translateY(-6px) perspective(800px) rotateX(' +
-                        rx +
-                        'deg) rotateY(' +
-                        ry +
-                        'deg) scale(1.01)';
+                        card.classList.add('has-3d-tilt');
+                        card.style.transform =
+                            'translateY(-6px) perspective(900px) rotateX(' +
+                            rx +
+                            'deg) rotateY(' +
+                            ry +
+                            'deg) scale(1.015)';
+                    });
 
                 }
             );
 
 
             card.addEventListener(
-                'mouseleave',
+                'pointerleave',
                 function() {
-
+                    latestPointerEvent = null;
+                    if (tiltFrame) {
+                        window.cancelAnimationFrame(tiltFrame);
+                        tiltFrame = 0;
+                    }
                     card.style.transform =
                         '';
-
+                    card.classList.remove('has-3d-tilt');
                 }
             );
 
@@ -1615,7 +2074,7 @@ if (
 
 var pElements =
     document.querySelectorAll(
-        '.about-card, .edu-card, .service, .skill, .platform, .hobby, .project-card, .contact-info-card'
+        '.about-card, .edu-card, .service, .skill, .platform, .hobby, .contact-info-card'
     );
 
 
@@ -1626,6 +2085,10 @@ function handleParallax() {
 
     pElements.forEach(
         function(el) {
+
+            if (el.classList.contains('has-3d-tilt')) {
+                return;
+            }
 
             var rect =
                 el.getBoundingClientRect();
@@ -1671,23 +2134,95 @@ function handleParallax() {
 }
 
 
-window.addEventListener(
-    'scroll',
-    function() {
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener(
+        'scroll',
+        function() {
 
-        clearTimeout(
-            pTimeout
-        );
-
-
-        pTimeout =
-            setTimeout(
-                handleParallax,
-                10
+            clearTimeout(
+                pTimeout
             );
 
-    }
-);
+
+            pTimeout =
+                setTimeout(
+                    handleParallax,
+                    10
+                );
+
+        }
+    );
+}
+
+
+var ambientGrid =
+    document.querySelector('.grid-bg');
+
+var heroVisual =
+    document.querySelector('#home .hero-visual');
+
+var heroImageFrame =
+    document.querySelector('#home .hero-image-frame');
+
+if (
+    heroVisual &&
+    heroImageFrame &&
+    window.innerWidth > 900 &&
+    window.matchMedia('(hover: hover)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+    heroVisual.addEventListener('pointermove', function(e) {
+        if (e.pointerType && e.pointerType !== 'mouse') {
+            return;
+        }
+
+        var rect = heroVisual.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        heroImageFrame.style.setProperty('--hero-rotate-x', (-y * 4) + 'deg');
+        heroImageFrame.style.setProperty('--hero-rotate-y', (x * 5) + 'deg');
+    }, { passive: true });
+
+    heroVisual.addEventListener('pointerleave', function() {
+        heroImageFrame.style.setProperty('--hero-rotate-x', '0deg');
+        heroImageFrame.style.setProperty('--hero-rotate-y', '0deg');
+    }, { passive: true });
+}
+
+if (
+    ambientGrid &&
+    window.matchMedia('(hover: hover)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+    var pointerFrame = 0;
+    var pointerTargetX = 0;
+    var pointerTargetY = 0;
+
+    window.addEventListener('pointermove', function(e) {
+        if (e.pointerType && e.pointerType !== 'mouse') {
+            return;
+        }
+
+        pointerTargetX = ((e.clientX / window.innerWidth) - 0.5) * -9;
+        pointerTargetY = ((e.clientY / window.innerHeight) - 0.5) * -7;
+
+        if (pointerFrame) {
+            return;
+        }
+
+        pointerFrame = window.requestAnimationFrame(function() {
+            pointerFrame = 0;
+            ambientGrid.style.setProperty('--pointer-x', pointerTargetX + 'px');
+            ambientGrid.style.setProperty('--pointer-y', pointerTargetY + 'px');
+        });
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', function() {
+        ambientGrid.style.setProperty('--pointer-x', '0px');
+        ambientGrid.style.setProperty('--pointer-y', '0px');
+    }, { passive: true });
+}
 
 
 // =============================================================
